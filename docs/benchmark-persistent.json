@@ -1,0 +1,14 @@
+[
+  {
+    "run": 1,
+    "duration_s": 39.66,
+    "peak_memory_gb": 9.222,
+    "idle_active_mlx_gb": 5.169
+  },
+  {
+    "run": 2,
+    "duration_s": 40.839,
+    "peak_memory_gb": 9.222,
+    "idle_active_mlx_gb": 5.169
+  }
+]

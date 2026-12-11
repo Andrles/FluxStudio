@@ -1,0 +1,62 @@
+[
+  {
+    "theme": "dark",
+    "page": "Генерация",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "page": "Редактирование",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "page": "Галерея",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "page": "Модели",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "page": "Настройки",
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "page": "Диагностика",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "page": "Генерация",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "page": "Редактирование",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "page": "Галерея",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "page": "Модели",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "page": "Настройки",
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "page": "Диагностика",
+    "violations": []
+  }
+]

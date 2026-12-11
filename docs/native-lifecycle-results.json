@@ -1,0 +1,36 @@
+{
+  "installed_native_launch": true,
+  "normal_quit_server_offline": true,
+  "quit_during_encoding_no_owned_processes": true,
+  "remaining_owned_processes": [],
+  "jobs": [
+    {
+      "id": "c133580bbd0e4701b2679fb6da811701",
+      "created": "2026-12-11T20:53:52.137212+00:00",
+      "updated": "2026-12-11T20:53:57.597774+00:00",
+      "status": "CANCELLED",
+      "payload": "{\"prompt\": \"Photorealistic black BMW M5 on a coastal road at sunset, natural light\", \"model\": \"6bit\", \"width\": 1024, \"height\": 768, \"steps\": 16, \"seed\": 2005165758, \"low_memory\": true, \"upsampler\": null, \"inputs\": [], \"operation\": \"generate\"}",
+      "detail": "{\"started\": 1797022432.13805}",
+      "favorite": 0
+    },
+    {
+      "id": "c293bbc7802a4b9d81a970430ffc92bf",
+      "created": "2026-12-11T20:52:27.674410+00:00",
+      "updated": "2026-12-11T20:53:26.919604+00:00",
+      "status": "COMPLETED",
+      "payload": "{\"prompt\": \"Photorealistic black BMW M5 on a coastal road at sunset, natural light\", \"model\": \"6bit\", \"width\": 1024, \"height\": 768, \"steps\": 16, \"seed\": 1160527781, \"low_memory\": true, \"upsampler\": null, \"inputs\": [], \"operation\": \"generate\"}",
+      "detail": "{\"started\": 1797022347.675509, \"step\": 16, \"total\": 16, \"record\": {\"prompt\": \"Photorealistic black BMW M5 on a coastal road at sunset, natural light\", \"input_prompt\": \"Photorealistic black BMW M5 on a coastal road at sunset, natural light\", \"boxes\": null, \"width\": 1024, \"height\": 768, \"steps\": 16, \"seed\": 1160527781, \"upsampled\": false, \"references\": 0, \"load_s\": 0.054, \"duration_s\": 58.728, \"peak_memory_gb\": 9.222, \"model_revision\": \"ff3aacda6ceb95207e8dbafcf7b1e4fcd94e9a5c\"}, \"prompt\": \"Photorealistic black BMW M5 on a coastal road at sunset, natural light\", \"input_prompt\": \"Photorealistic black BMW M5 on a coastal road at sunset, natural light\", \"boxes\": null, \"width\": 1024, \"height\": 768, \"steps\": 16, \"seed\": 1160527781, \"upsampled\": false, \"references\": 0, \"load_s\": 0.054, \"duration_s\": 58.728, \"peak_memory_gb\": 9.222, \"model_revision\": \"ff3aacda6ceb95207e8dbafcf7b1e4fcd94e9a5c\", \"output\": \"~/Library/Application Support/FLUX Studio/images/c293bbc7802a4b9d81a970430ffc92bf.png\", \"thumbnail\": \"~/Library/Application Support/FLUX Studio/thumbnails/c293bbc7802a4b9d81a970430ffc92bf.png\"}",
+      "favorite": 0
+    },
+    {
+      "id": "633075f645aa47fdb3b3d6bdbfc15c47",
+      "created": "2026-12-11T20:52:17.444021+00:00",
+      "updated": "2026-12-11T20:52:23.144485+00:00",
+      "status": "CANCELLED",
+      "payload": "{\"prompt\": \"lc lc M M5   cl d , l l\", \"model\": \"6bit\", \"width\": 1024, \"height\": 768, \"steps\": 16, \"seed\": 1905679279, \"low_memory\": true, \"upsampler\": null, \"inputs\": [], \"operation\": \"generate\"}",
+      "detail": "{\"started\": 1797022337.4449081}",
+      "favorite": 0
+    }
+  ],
+  "work_folders": []
+}

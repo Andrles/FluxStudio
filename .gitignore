@@ -1,0 +1,51 @@
+# Dependencies and Python environments
+node_modules/
+.venv/
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Generated builds, installers and test output
+/build/
+/release/
+/frontend/dist/
+*.tsbuildinfo
+playwright-report/
+test-results/
+/desktop/FluxStudio.icns
+
+# Local data and model weights
+/.test-data/
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.log
+*.safetensors
+*.gguf
+*.ckpt
+*.pt
+*.pth
+
+# Credentials and local settings
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+.vscode/
+.idea/
+
+# macOS and editor metadata
+.DS_Store
+._*
+*.swp
+*.swo
+*~

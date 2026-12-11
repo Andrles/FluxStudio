@@ -1,0 +1,1 @@
+"""FLUX Studio local application."""

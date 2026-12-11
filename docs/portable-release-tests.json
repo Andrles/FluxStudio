@@ -1,0 +1,141 @@
+{
+  "version": "0.2.0",
+  "backend_tests": 12,
+  "ui_tests": 3,
+  "bundle_source": "extracted from release/FLUX-Studio-0.2.0-arm64.dmg",
+  "jobs": [
+    {
+      "id": "857c7518463c4bd79f093bea891c03a7",
+      "created": "2026-12-11T21:09:33.942417+00:00",
+      "updated": "2026-12-11T21:09:33.983492+00:00",
+      "status": "CANCELLED",
+      "payload": {
+        "prompt": "A small wooden cabin by a lake at dawn, architectural photography",
+        "model": "6bit",
+        "width": 1024,
+        "height": 768,
+        "steps": 16,
+        "seed": 837277215,
+        "low_memory": true,
+        "upsampler": null,
+        "inputs": [],
+        "operation": "generate"
+      },
+      "detail": {
+        "started": 1797023373.9434571
+      },
+      "favorite": false
+    },
+    {
+      "id": "d632c2c5aeb2467d8e1ca6f20235e4e5",
+      "created": "2026-12-11T21:08:31.234612+00:00",
+      "updated": "2026-12-11T21:09:32.883340+00:00",
+      "status": "COMPLETED",
+      "payload": {
+        "prompt": "A small wooden cabin by a lake at dawn, architectural photography",
+        "model": "6bit",
+        "width": 1024,
+        "height": 768,
+        "steps": 16,
+        "seed": 3244580640,
+        "low_memory": true,
+        "upsampler": null,
+        "inputs": [],
+        "operation": "generate"
+      },
+      "detail": {
+        "step": 16,
+        "total": 16,
+        "started": 1797023311.2350998,
+        "output": "/private/tmp/flux-studio-portable-native/test-data/images/d632c2c5aeb2467d8e1ca6f20235e4e5.png",
+        "thumbnail": "/private/tmp/flux-studio-portable-native/test-data/thumbnails/d632c2c5aeb2467d8e1ca6f20235e4e5.png",
+        "duration_s": 61.227,
+        "peak_memory_gb": 9.222,
+        "width": 1024,
+        "height": 768,
+        "prompt": "A small wooden cabin by a lake at dawn, architectural photography",
+        "record": {
+          "prompt": "A small wooden cabin by a lake at dawn, architectural photography",
+          "input_prompt": "A small wooden cabin by a lake at dawn, architectural photography",
+          "boxes": null,
+          "width": 1024,
+          "height": 768,
+          "steps": 16,
+          "seed": 3244580640,
+          "upsampled": false,
+          "references": 0,
+          "load_s": 0.069,
+          "duration_s": 61.227,
+          "peak_memory_gb": 9.222,
+          "model_revision": "ff3aacda6ceb95207e8dbafcf7b1e4fcd94e9a5c"
+        },
+        "input_prompt": "A small wooden cabin by a lake at dawn, architectural photography",
+        "steps": 16,
+        "seed": 3244580640,
+        "upsampled": false,
+        "references": 0,
+        "load_s": 0.069,
+        "model_revision": "ff3aacda6ceb95207e8dbafcf7b1e4fcd94e9a5c"
+      },
+      "favorite": false
+    },
+    {
+      "id": "a7ae464771fe4bb196760df846cb3cf1",
+      "created": "2026-12-11T21:08:27.765137+00:00",
+      "updated": "2026-12-11T21:08:27.920672+00:00",
+      "status": "FAILED",
+      "payload": {
+        "model": "8bit",
+        "operation": "download"
+      },
+      "detail": {
+        "error": "Не удалось загрузить модель. Проверьте подключение и разрешение сетевого доступа приложения. Затем нажмите «Продолжить загрузку». Уже полученные файлы сохраняются.",
+        "started": 1797023307.765686
+      },
+      "favorite": false
+    },
+    {
+      "id": "79cc81548e424f75bb32d8e68a53f4ba",
+      "created": "2026-12-11T21:08:27.546208+00:00",
+      "updated": "2026-12-11T21:08:27.704706+00:00",
+      "status": "COMPLETED",
+      "payload": {
+        "model": "6bit",
+        "operation": "download"
+      },
+      "detail": {
+        "started": 1797023307.546693
+      },
+      "favorite": false
+    },
+    {
+      "id": "615686df96ae4928b885a461eaeb49e7",
+      "created": "2026-12-11T20:57:34.651664+00:00",
+      "updated": "2026-12-11T20:57:34.689188+00:00",
+      "status": "CANCELLED",
+      "payload": {
+        "prompt": "A small wooden cabin by a lake at dawn, architectural photography",
+        "model": "6bit",
+        "width": 1024,
+        "height": 768,
+        "steps": 16,
+        "seed": 3817553982,
+        "low_memory": true,
+        "upsampler": null,
+        "inputs": [],
+        "operation": "generate"
+      },
+      "detail": {
+        "started": 1797022654.6521568
+      },
+      "favorite": false
+    }
+  ],
+  "native_close": {
+    "during": "ENCODING_PROMPT",
+    "remaining_owned_processes": [],
+    "server_offline": true,
+    "last_job_status": "CANCELLED",
+    "work_folders": []
+  }
+}

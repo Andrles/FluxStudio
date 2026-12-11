@@ -1,0 +1,80 @@
+{
+  "playwright": "3 passed",
+  "jobs": [
+    {
+      "id": "615686df96ae4928b885a461eaeb49e7",
+      "created": "2026-12-11T20:57:34.651664+00:00",
+      "updated": "2026-12-11T20:57:34.689188+00:00",
+      "status": "CANCELLED",
+      "payload": {
+        "prompt": "A small wooden cabin by a lake at dawn, architectural photography",
+        "model": "6bit",
+        "width": 1024,
+        "height": 768,
+        "steps": 16,
+        "seed": 3817553982,
+        "low_memory": true,
+        "upsampler": null,
+        "inputs": [],
+        "operation": "generate"
+      },
+      "detail": {
+        "started": 1797022654.6521568
+      },
+      "favorite": false
+    },
+    {
+      "id": "e0498083246646caa9451ad67ed4d94b",
+      "created": "2026-12-11T20:56:34.177950+00:00",
+      "updated": "2026-12-11T20:57:33.946400+00:00",
+      "status": "COMPLETED",
+      "payload": {
+        "prompt": "A small wooden cabin by a lake at dawn, architectural photography",
+        "model": "6bit",
+        "width": 1024,
+        "height": 768,
+        "steps": 16,
+        "seed": 1022472078,
+        "low_memory": true,
+        "upsampler": null,
+        "inputs": [],
+        "operation": "generate"
+      },
+      "detail": {
+        "step": 16,
+        "total": 16,
+        "started": 1797022594.1786501,
+        "output": "~/Documents/Flex Studio/.test-data/real/images/e0498083246646caa9451ad67ed4d94b.png",
+        "thumbnail": "~/Documents/Flex Studio/.test-data/real/thumbnails/e0498083246646caa9451ad67ed4d94b.png",
+        "duration_s": 59.38,
+        "peak_memory_gb": 9.222,
+        "width": 1024,
+        "height": 768,
+        "prompt": "A small wooden cabin by a lake at dawn, architectural photography",
+        "record": {
+          "prompt": "A small wooden cabin by a lake at dawn, architectural photography",
+          "input_prompt": "A small wooden cabin by a lake at dawn, architectural photography",
+          "boxes": null,
+          "width": 1024,
+          "height": 768,
+          "steps": 16,
+          "seed": 1022472078,
+          "upsampled": false,
+          "references": 0,
+          "load_s": 0.051,
+          "duration_s": 59.38,
+          "peak_memory_gb": 9.222,
+          "model_revision": "ff3aacda6ceb95207e8dbafcf7b1e4fcd94e9a5c"
+        },
+        "input_prompt": "A small wooden cabin by a lake at dawn, architectural photography",
+        "steps": 16,
+        "seed": 1022472078,
+        "upsampled": false,
+        "references": 0,
+        "load_s": 0.051,
+        "model_revision": "ff3aacda6ceb95207e8dbafcf7b1e4fcd94e9a5c"
+      },
+      "favorite": false
+    }
+  ]
+}

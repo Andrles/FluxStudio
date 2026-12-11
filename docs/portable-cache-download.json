@@ -1,0 +1,94 @@
+{
+  "system": {
+    "version": "0.2.0",
+    "macos": "27.2.1",
+    "architecture": "arm64",
+    "cpu": "Apple M5",
+    "model_state": "ready",
+    "ram_bytes": 17179869184,
+    "memory_used_bytes": 11100094464,
+    "disk_free_bytes": 695680208896,
+    "python": "3.13.18",
+    "python_path": "/private/tmp/flux-studio-portable-installed/FLUX Studio.app/Contents/Resources/runtime/FluxBackend/FluxBackend",
+    "packages": {
+      "flux3-mlx": "0.1.0",
+      "mlx": "0.32.5",
+      "mlx-metal": "0.32.5",
+      "fastapi": "0.167.0",
+      "uvicorn": "0.56.0",
+      "pillow": "13.0.0"
+    },
+    "metal": true,
+    "data_path": "/private/tmp/flux-studio-portable-native/test-data",
+    "server": "127.0.0.1",
+    "last_generation": {
+      "started": 1797022594.1786501,
+      "step": 16,
+      "total": 16,
+      "record": {
+        "prompt": "A small wooden cabin by a lake at dawn, architectural photography",
+        "input_prompt": "A small wooden cabin by a lake at dawn, architectural photography",
+        "boxes": null,
+        "width": 1024,
+        "height": 768,
+        "steps": 16,
+        "seed": 1022472078,
+        "upsampled": false,
+        "references": 0,
+        "load_s": 0.051,
+        "duration_s": 59.38,
+        "peak_memory_gb": 9.222,
+        "model_revision": "ff3aacda6ceb95207e8dbafcf7b1e4fcd94e9a5c"
+      },
+      "prompt": "A small wooden cabin by a lake at dawn, architectural photography",
+      "input_prompt": "A small wooden cabin by a lake at dawn, architectural photography",
+      "boxes": null,
+      "width": 1024,
+      "height": 768,
+      "steps": 16,
+      "seed": 1022472078,
+      "upsampled": false,
+      "references": 0,
+      "load_s": 0.051,
+      "duration_s": 59.38,
+      "peak_memory_gb": 9.222,
+      "model_revision": "ff3aacda6ceb95207e8dbafcf7b1e4fcd94e9a5c",
+      "output": "~/Documents/Flex Studio/.test-data/real/images/e0498083246646caa9451ad67ed4d94b.png",
+      "thumbnail": "~/Documents/Flex Studio/.test-data/real/thumbnails/e0498083246646caa9451ad67ed4d94b.png"
+    },
+    "errors": [],
+    "worker_active": false
+  },
+  "offline_download_checks": [
+    {
+      "id": "79cc81548e424f75bb32d8e68a53f4ba",
+      "created": "2026-12-11T21:08:27.546208+00:00",
+      "updated": "2026-12-11T21:08:27.704706+00:00",
+      "status": "COMPLETED",
+      "payload": {
+        "model": "6bit",
+        "operation": "download"
+      },
+      "detail": {
+        "started": 1797023307.546693
+      },
+      "favorite": false
+    },
+    {
+      "id": "a7ae464771fe4bb196760df846cb3cf1",
+      "created": "2026-12-11T21:08:27.765137+00:00",
+      "updated": "2026-12-11T21:08:27.920672+00:00",
+      "status": "FAILED",
+      "payload": {
+        "model": "8bit",
+        "operation": "download"
+      },
+      "detail": {
+        "error": "Не удалось загрузить модель. Проверьте подключение и разрешение сетевого доступа приложения. Затем нажмите «Продолжить загрузку». Уже полученные файлы сохраняются.",
+        "started": 1797023307.765686
+      },
+      "favorite": false
+    }
+  ],
+  "note": "HF_HUB_OFFLINE=1; existing 6bit cache reused; absent 8bit failed without any network or weight download"
+}

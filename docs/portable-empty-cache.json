@@ -1,0 +1,102 @@
+{
+  "empty_cache_models": [
+    {
+      "id": "6bit",
+      "name": "FLUX 3 Image Klein",
+      "quantization": "6-bit",
+      "repo": "VisualInference/FLUX-3-Image-Klein-MLX-6bit",
+      "expected_gb": 8.4,
+      "bytes": 0,
+      "path": "/private/tmp/flux-studio-portable-empty/cache/models--VisualInference--FLUX-3-Image-Klein-MLX-6bit",
+      "ready": false,
+      "status": "missing",
+      "incomplete": false,
+      "missing": [],
+      "memory": "16 ГБ с экономией памяти",
+      "recommended": true,
+      "compatible": true,
+      "active": false
+    },
+    {
+      "id": "8bit",
+      "name": "FLUX 3 Image Klein",
+      "quantization": "8-bit",
+      "repo": "VisualInference/FLUX-3-Image-Klein-MLX-8bit",
+      "expected_gb": 9.6,
+      "bytes": 0,
+      "path": "/private/tmp/flux-studio-portable-empty/cache/models--VisualInference--FLUX-3-Image-Klein-MLX-8bit",
+      "ready": false,
+      "status": "missing",
+      "incomplete": false,
+      "missing": [],
+      "memory": "24 ГБ и более",
+      "recommended": false,
+      "compatible": false,
+      "active": false
+    },
+    {
+      "id": "pup4bit",
+      "name": "Prompt Upsampler",
+      "quantization": "4-bit",
+      "repo": "VisualInference/FLUX-3-Image-Klein-pup-MLX-4bit",
+      "expected_gb": null,
+      "bytes": 0,
+      "path": "/private/tmp/flux-studio-portable-empty/cache/models--VisualInference--FLUX-3-Image-Klein-pup-MLX-4bit",
+      "ready": false,
+      "status": "missing",
+      "incomplete": false,
+      "missing": [],
+      "memory": "Запускается отдельно от основной модели",
+      "recommended": false,
+      "compatible": true,
+      "active": false
+    },
+    {
+      "id": "pup8bit",
+      "name": "Prompt Upsampler",
+      "quantization": "8-bit",
+      "repo": "VisualInference/FLUX-3-Image-Klein-pup-MLX-8bit",
+      "expected_gb": null,
+      "bytes": 0,
+      "path": "/private/tmp/flux-studio-portable-empty/cache/models--VisualInference--FLUX-3-Image-Klein-pup-MLX-8bit",
+      "ready": false,
+      "status": "missing",
+      "incomplete": false,
+      "missing": [],
+      "memory": "Требует больше памяти, чем 4-bit",
+      "recommended": false,
+      "compatible": true,
+      "active": false
+    }
+  ],
+  "missing_model_generation": {
+    "detail": "Модель FLUX 3 Image Klein 6-bit ещё не загружена полностью. Откройте раздел «Модели»."
+  },
+  "system": {
+    "version": "0.2.0",
+    "macos": "27.2.1",
+    "architecture": "arm64",
+    "cpu": "Apple M5",
+    "model_state": "missing",
+    "ram_bytes": 17179869184,
+    "memory_used_bytes": 10921066496,
+    "disk_free_bytes": 697643024384,
+    "python": "3.13.18",
+    "python_path": "~/Documents/Flex Studio/release/FLUX Studio.app/Contents/Resources/runtime/FluxBackend/FluxBackend",
+    "packages": {
+      "flux3-mlx": "0.1.0",
+      "mlx": "0.32.5",
+      "mlx-metal": "0.32.5",
+      "fastapi": "0.167.0",
+      "uvicorn": "0.56.0",
+      "pillow": "13.0.0"
+    },
+    "metal": true,
+    "data_path": "/private/tmp/flux-studio-portable-empty/data",
+    "server": "127.0.0.1",
+    "last_generation": null,
+    "errors": [],
+    "worker_active": false
+  },
+  "no_hidden_cache_download": true
+}
