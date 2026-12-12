@@ -511,7 +511,7 @@ export default function App() {
             </div>
           </div>
           <span className="app-version">
-            FLUX Studio <span>0.2.0</span>
+            FLUX Studio <span>0.3.0</span>
           </span>
         </div>
       </aside>

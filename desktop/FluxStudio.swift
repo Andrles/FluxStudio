@@ -17,8 +17,12 @@ final class StudioDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, W
         let bundled = Bundle.main.resourceURL!.appendingPathComponent("project", isDirectory: true)
         return FileManager.default.fileExists(atPath: bundled.appendingPathComponent("frontend/dist/index.html").path) ? bundled : Bundle.main.bundleURL.deletingLastPathComponent().deletingLastPathComponent()
     }
-    var version: String { Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.2.0" }
-    let base = URL(string: "http://127.0.0.1:7863")!
+    var version: String { Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.3.0" }
+    let port: Int = {
+        guard let value = Int(ProcessInfo.processInfo.environment["FLUX_STUDIO_PORT"] ?? "7863"), (1024...65535).contains(value) else { return 7863 }
+        return value
+    }()
+    var base: URL { URL(string: "http://127.0.0.1:\(port)")! }
     var dataRoot: URL {
         if let configured = ProcessInfo.processInfo.environment["FLUX_STUDIO_DATA"] { return URL(fileURLWithPath: configured) }
         return FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/FLUX Studio", isDirectory: true)
@@ -105,6 +109,7 @@ final class StudioDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, W
             child.standardOutput = log; child.standardError = log
             var environment = ProcessInfo.processInfo.environment
             environment["FLUX_STUDIO_ROOT"] = root.path
+            environment["FLUX_STUDIO_PORT"] = String(port)
             if portable {
                 environment.removeValue(forKey: "PYTHONPATH")
                 environment.removeValue(forKey: "PYTHONHOME")
@@ -162,7 +167,7 @@ final class StudioDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, W
     }
     func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction, decisionHandler: @escaping @MainActor (WKNavigationActionPolicy) -> Void) {
         guard let url = navigationAction.request.url else { decisionHandler(.cancel); return }
-        if url.scheme == "http", url.host == "127.0.0.1", url.port == 7863 { decisionHandler(.allow) }
+        if url.scheme == "http", url.host == "127.0.0.1", url.port == base.port { decisionHandler(.allow) }
         else { if url.scheme == "https", navigationAction.navigationType == .linkActivated { NSWorkspace.shared.open(url) }; decisionHandler(.cancel) }
     }
     func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration, for navigationAction: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
@@ -176,7 +181,7 @@ final class StudioDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, W
         let panel = NSOpenPanel(); panel.allowsMultipleSelection = parameters.allowsMultipleSelection; panel.allowedContentTypes = [.png,.jpeg,.webP]; panel.begin { response in completionHandler(response == .OK ? panel.urls : nil) }
     }
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
-        guard message.frameInfo.isMainFrame, message.frameInfo.securityOrigin.host == "127.0.0.1", message.frameInfo.securityOrigin.port == 7863, let body = message.body as? [String: Any], let action = body["action"] as? String else { return }
+        guard message.frameInfo.isMainFrame, message.frameInfo.securityOrigin.host == "127.0.0.1", message.frameInfo.securityOrigin.port == port, let body = message.body as? [String: Any], let action = body["action"] as? String else { return }
         if action == "folder" {
             let panel = NSOpenPanel(); panel.canChooseDirectories = true; panel.canChooseFiles = false
             panel.begin { response in if response == .OK, let url = panel.url, let encoded = try? JSONSerialization.data(withJSONObject: [url.path]), let json = String(data: encoded, encoding: .utf8) { self.web.evaluateJavaScript("window.dispatchEvent(new CustomEvent('flux-folder',{detail:\(json)[0]}))", completionHandler: nil) } }

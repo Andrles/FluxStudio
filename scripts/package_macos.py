@@ -8,10 +8,11 @@ import plistlib
 import shutil
 import subprocess
 import tempfile
+import zipfile
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-VERSION='0.2.0'
+VERSION='0.3.0'
 def command(args,**kwargs):
     subprocess.run(list(map(str,args)),check=True,**kwargs)
 
@@ -50,11 +51,25 @@ def main():
         command(['/usr/bin/xattr','-cr',app])
         command(['/usr/bin/codesign','--force','--deep','--sign','-',app])
         command(['/usr/bin/codesign','--verify','--deep','--strict',app])
-        instructions='''FLUX Studio 0.2.0 — Apple Silicon / macOS 27+
+        installer=volume/'Установить FLUX Studio.app'
+        installer_mac=installer/'Contents/MacOS';installer_resources=installer/'Contents/Resources'
+        installer_mac.mkdir(parents=True);installer_resources.mkdir()
+        command(['xcrun','swiftc','-parse-as-library',ROOT/'desktop/Installer.swift','-o',installer_mac/'FluxStudioInstaller','-framework','Cocoa','-swift-version','6','-default-isolation','MainActor','-enable-upcoming-feature','NonisolatedNonsendingByDefault','-O','-module-cache-path',ROOT/'build/ModuleCache'])
+        installer_info={'CFBundleIdentifier':'local.fluxstudio.installer','CFBundleExecutable':'FluxStudioInstaller','CFBundleName':'Установить FLUX Studio','CFBundleDisplayName':'Установить FLUX Studio','CFBundlePackageType':'APPL','CFBundleShortVersionString':VERSION,'CFBundleVersion':'3','LSMinimumSystemVersion':'27.0','CFBundleIconFile':'FluxStudio'}
+        (installer/'Contents/Info.plist').write_bytes(plistlib.dumps(installer_info))
+        shutil.copyfile(ROOT/'install.sh',installer_resources/'install.sh')
+        shutil.copyfile(ROOT/'design/icons'/f'{args.icon}.icns',installer_resources/'FluxStudio.icns')
+        command(['/usr/bin/codesign','--force','--sign','-',installer])
+        command(['/usr/bin/codesign','--verify','--deep','--strict',installer])
+        instructions='''FLUX Studio 0.3.0 — Apple Silicon / macOS 27+
 
-1. Перетащите FLUX Studio.app в папку «Программы» (Applications).
-   Можно использовать ~/Applications, если установка только для текущего пользователя.
-2. Откройте приложение. Python, Node.js и терминал не требуются.
+1. Откройте «Установить FLUX Studio.app» и нажмите «Установить».
+   Приложение установится в ~/Applications без sudo.
+   Старые копии FLUX Studio в /Applications, ~/Applications и
+   ~/AI/flux-studio/build будут заменены/удалены после проверки новой версии.
+   Если прав для удаления старой копии нет, установщик остановится с объяснением.
+   История, настройки и модели сохраняются.
+2. Откройте приложение. Внешние Python и Node.js не требуются.
 3. Если FLUX отсутствует, откроется раздел «Модели».
    Нажмите «Загрузить» у Klein 6-bit и подтвердите загрузку (~8,4 ГБ).
 4. Если эта модель уже есть в Hugging Face cache, скачивать её повторно не нужно.
@@ -68,7 +83,8 @@ def main():
 Кеш моделей по умолчанию: ~/.cache/huggingface/hub
 
 Сборка локально подписана ad-hoc. Developer ID и нотариального заверения Apple нет.
-Для публичного распространения потребуется подписанный и notarized выпуск.
+macOS может потребовать ручное разрешение запуска в «Системные настройки →
+Конфиденциальность и безопасность → Всё равно открыть».
 Не отключайте Gatekeeper или другие системные механизмы безопасности.
 
 Движок flux3-mlx: Apache-2.0. Веса: FLUX [kommunity] License.
@@ -91,8 +107,17 @@ def main():
         command(['/usr/bin/codesign','--verify','--deep','--strict',destination])
     with dmg.open('rb') as stream:
         digest=hashlib.file_digest(stream,'sha256').hexdigest()
-    (release/'SHA256SUMS.txt').write_text(f'{digest}  {dmg.name}\n')
-    manifest={'version':VERSION,'architecture':'arm64','minimum_macos':'27.0','icon':args.icon,'dmg':dmg.name,'bytes':dmg.stat().st_size,'sha256':digest,'bundled_python':True,'bundled_model_weights':False,'model_download':'Explicit user action in Models','signing':'ad-hoc; not notarized'}
+    shutil.copyfile(ROOT/'install.sh',release/'install.sh')
+    icon_zip=release/'FLUX-Studio-icons-5-variants.zip'
+    with zipfile.ZipFile(icon_zip,'w',zipfile.ZIP_DEFLATED) as archive:
+        for file in sorted((ROOT/'design/icons').iterdir()):
+            if file.is_file():archive.write(file,'icons/'+file.name)
+    manifest={'version':VERSION,'architecture':'arm64','minimum_macos':'27.0','icon':args.icon,'dmg':dmg.name,'bytes':dmg.stat().st_size,'sha256':digest,'bundled_python':True,'bundled_model_weights':False,'model_download':'Explicit user action in Models','signing':'ad-hoc; not notarized','install_target':'~/Applications/FLUX Studio.app','old_app_cleanup':True,'user_data_preserved':True,'repository':'https://github.com/Andrles/FluxStudio'}
     (release/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
+    checksums=[]
+    for file in [dmg,release/'install.sh',icon_zip,release/'manifest.json']:
+        with file.open('rb') as stream:checksum=hashlib.file_digest(stream,'sha256').hexdigest()
+        checksums.append(f'{checksum}  {file.name}\n')
+    (release/'SHA256SUMS.txt').write_text(''.join(checksums))
     print(json.dumps(manifest,ensure_ascii=False,indent=2))
 if __name__=='__main__':main()

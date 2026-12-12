@@ -4,7 +4,7 @@ export default defineConfig({
   workers: 1,
   reporter: "list",
   use: {
-    baseURL: "http://127.0.0.1:7863",
+    baseURL: process.env.FLUX_STUDIO_TEST_URL ?? "http://127.0.0.1:7863",
     viewport: { width: 1512, height: 900 },
     colorScheme: "dark",
     launchOptions: {

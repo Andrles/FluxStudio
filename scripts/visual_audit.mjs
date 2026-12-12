@@ -9,16 +9,17 @@ const context = await browser.newContext({
   reducedMotion: "reduce",
 });
 const page = await context.newPage();
-await page.request.post("http://127.0.0.1:7863/api/session", {
+const baseURL = process.env.FLUX_STUDIO_TEST_URL ?? "http://127.0.0.1:7863";
+await page.request.post(baseURL + "/api/session", {
   headers: { "X-FLUX-Studio": "1" },
 });
 const report = [];
 for (const theme of ["dark", "light"]) {
-  await page.request.patch("http://127.0.0.1:7863/api/settings", {
+  await page.request.patch(baseURL + "/api/settings", {
     headers: { "X-FLUX-Studio": "1" },
     data: { theme },
   });
-  await page.goto("http://127.0.0.1:7863");
+  await page.goto(baseURL);
   await page.getByText("На вашем Mac", { exact: true }).waitFor();
   for (const name of [
     "Генерация",

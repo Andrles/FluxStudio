@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 import path from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 const screenshots = path.resolve("..", "docs", "screenshots");
+const testOrigin = new URL(process.env.FLUX_STUDIO_TEST_URL ?? "http://127.0.0.1:7863").origin;
 test("рабочее пространство, галерея, модели, диагностика и две темы", async ({
   page,
 }) => {
@@ -9,7 +10,7 @@ test("рабочее пространство, галерея, модели, д�
   page.on("pageerror", (e) => errors.push(e.message));
   const outbound: string[] = [];
   page.on("request", (r) => {
-    if (!r.url().startsWith("http://127.0.0.1:7863")) outbound.push(r.url());
+    if (new URL(r.url()).origin !== testOrigin) outbound.push(r.url());
   });
   await page.request.post("/api/session", {
     headers: { "X-FLUX-Studio": "1" },

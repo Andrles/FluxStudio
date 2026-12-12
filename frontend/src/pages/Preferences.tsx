@@ -253,7 +253,7 @@ export function Preferences({
       <section className="about">
         <ShieldCheck size={20} />
         <div>
-          <h2>FLUX Studio 0.2.0</h2>
+          <h2>FLUX Studio 0.3.0</h2>
           <p>Локальные вычисления. Без аналитики и облачных API.</p>
           <button
             onClick={() =>

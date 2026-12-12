@@ -10,7 +10,7 @@ WORKER_COMMAND = [str(PYTHON), '--worker'] if FROZEN else [str(PYTHON), '-m', 'a
 METAL_COMMAND = [str(PYTHON), '--probe-metal'] if FROZEN else [str(PYTHON), '-c', 'import mlx.core as mx; print(mx.metal.is_available())']
 PORT = int(os.environ.get('FLUX_STUDIO_PORT', '7863'))
 ORIGIN = f'http://127.0.0.1:{PORT}'
-VERSION = '0.2.0'
+VERSION = '0.3.0'
 TERMINAL = {'COMPLETED', 'FAILED', 'CANCELLED'}
 
 def initialize():
