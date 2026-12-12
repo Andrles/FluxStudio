@@ -1,0 +1,23 @@
+name: Ошибка приложения
+description: Сообщить о сбое установки, генерации или интерфейса
+title: "[Bug] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Что произошло?
+      description: Ожидаемый результат, фактическое поведение и шаги воспроизведения.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Окружение
+      placeholder: "Версия FLUX Studio, macOS, чип Mac и объём памяти"
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Диагностика
+      description: Удалите личные пути, промпты, фотографии и токены. Не прикладывайте базу истории или весь каталог данных.

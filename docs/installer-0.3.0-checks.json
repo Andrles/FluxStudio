@@ -1,0 +1,77 @@
+{
+  "version": "0.3.0",
+  "date": "2026-12-12",
+  "system": "Apple Silicon M5, 16 GB; macOS 27.2.1",
+  "backend_tests": 12,
+  "installer_tests": 8,
+  "installer_interpreter": "/bin/bash 3.2.57",
+  "ui_tests": 3,
+  "axe_pages_and_themes": 12,
+  "axe_violations": 0,
+  "npm_audit_vulnerabilities": 0,
+  "runtime": {
+    "metal": true,
+    "metal_sum": 28,
+    "python": "3.13.18",
+    "version_health": "0.3.0"
+  },
+  "real_jobs": [
+    {
+      "id": "a1c745d19c5c40458516e360538c5a32",
+      "status": "COMPLETED",
+      "operation": "generate",
+      "duration_s": 66.789,
+      "peak_memory_gb": 9.222,
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "id": "84d7936d95344d958efe44901e82d7b7",
+      "status": "CANCELLED",
+      "operation": "generate",
+      "duration_s": null,
+      "peak_memory_gb": null,
+      "width": null,
+      "height": null
+    },
+    {
+      "id": "152c2cc347af45b8adf231af3541959d",
+      "status": "COMPLETED",
+      "operation": "edit",
+      "duration_s": 105.377,
+      "peak_memory_gb": 9.223,
+      "width": 768,
+      "height": 768
+    }
+  ],
+  "native_preflight": {
+    "window": "0.3.0 interface at 127.0.0.1:7865",
+    "separate_data": true,
+    "closed_and_owned_server_offline": true,
+    "user_app_left_running": true
+  },
+  "installer_ui": {
+    "initial_window_observed": true,
+    "cancel_closed_app": true
+  },
+  "installation_tests": "Signed fixture bundles; real copy/swap/rollback/quit on current macOS, isolated paths. Not a clean second Mac or production installation.",
+  "signing": "ad-hoc; not notarized",
+  "weights_in_installer": false,
+  "final_artifact": {
+    "dmg_sha256": "436aa40cca388cc6ea4b06850bfc9f9756c41c2a3e51c5c0c26099529de7d875",
+    "bundle_version": "0.3.0",
+    "minimum_macos": "27.0",
+    "codesign_app": true,
+    "codesign_gui_installer": true,
+    "embedded_script_matches_source": true,
+    "macho_files": 340,
+    "external_non_system_dependencies": [],
+    "model_weights": [],
+    "packaged_cli_upgrade": true,
+    "old_duplicate_removed": true,
+    "transaction_temp_dirs_removed": true,
+    "fixture_installation_only": true,
+    "native_boot_bundled_runtime": true,
+    "native_closed_and_owned_server_offline": true
+  }
+}
